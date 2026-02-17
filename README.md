@@ -7,7 +7,8 @@
 ![i18n](https://img.shields.io/badge/i18n-Bilingual-42b883?style=for-the-badge&logo=vue.js)
 ![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)
 
-**Dentist Flow** is a high-performance, responsive web application designed to streamline patient management in dental clinics. It provides a real-time dashboard for tracking patient journeys from arrival to treatment completion, with full support for **Arabic/English** languages and **Dark Mode**.
+**Dentist Flow** is a high-performance, responsive web application designed to streamline patient management in dental clinics.
+It provides a real-time dashboard for tracking patient journeys from arrival to treatment completion, with full support for **Arabic/English** languages and **Dark Mode**.
 
 ---
 
@@ -143,4 +144,4 @@ Code is available for review and evaluation purposes.
 
 ---
 
-**Developed with ❤️ by Yassein Elkoode**
+**Developed with ❤️ by Yassein Yassein**
