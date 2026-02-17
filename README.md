@@ -132,7 +132,7 @@ public/
 ## 🔗 GitHub
 
 You can find the source code and contribute to this project on GitHub:
-[Link to Repository](YOUR_GITHUB_REPO_URL_HERE)
+[Link to Repository](https://github.com/yassein99/Elkood-Test)
 
 ---
 
