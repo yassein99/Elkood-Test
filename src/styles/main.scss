@@ -1,0 +1,491 @@
+// Import Bootstrap
+@import "bootstrap/scss/bootstrap";
+
+// --- Theme Variables ---
+:root {
+    --app-bg: #f3f6f9;
+    --app-text: #333;
+    --card-bg: #fff;
+    --card-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075);
+    --column-bg: #e9ecef;
+    --column-border: rgba(0, 0, 0, 0.05);
+    --column-header: #495057;
+    --input-bg: #fff;
+    --input-group-bg: #f8f9fa;
+    --input-border: #ced4da;
+    --text-muted: #6c757d;
+    --modal-content-bg: #fff;
+    --nav-bg: linear-gradient(90deg, #0d6efd 0%, #0a58ca 100%);
+}
+
+[data-theme="dark"] {
+    /* Cosmic Blue Palette - Deep, Layered, Elegant */
+    --app-bg: #020617;
+    /* Slate 950 - Deepest Space Blue Base */
+    --app-text: #f8fafc;
+    /* Slate 50 - Bright Star White */
+
+    --column-bg: #0f172a;
+    /* Slate 900 - Dark Navy Columns */
+    --column-border: #334155;
+    /* Slate 700 - Visible Borders */
+    --column-header: #cbd5e1;
+    /* Slate 300 - Clear Headers */
+
+    --card-bg: #1e293b;
+    /* Slate 800 - Cards pop against 900 columns */
+    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+
+    --input-bg: #020617;
+    /* Slate 950 - Deep inputs */
+    --input-group-bg: #0f172a;
+    /* Slate 900 */
+    --input-border: #334155;
+    /* Slate 700 */
+
+    --text-muted: #94a3b8;
+    /* Slate 400 */
+    --modal-content-bg: #1e293b;
+    /* Match cards */
+
+    --nav-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    /* Deep Navy Gradient */
+
+    /* Bootstrap Utility Overrides for Dark Mode */
+    .bg-light {
+        background-color: var(--column-bg) !important;
+        /* Use column bg for generic light areas */
+        color: var(--app-text) !important;
+    }
+
+    .bg-white {
+        background-color: var(--card-bg) !important;
+        color: var(--app-text) !important;
+    }
+
+    .text-dark {
+        color: #f1f5f9 !important;
+    }
+
+    .text-muted {
+        color: var(--text-muted) !important;
+    }
+
+    .border,
+    .border-top,
+    .border-bottom,
+    .border-end,
+    .border-start {
+        border-color: var(--column-border) !important;
+    }
+
+    .shadow-sm {
+        box-shadow: var(--card-shadow) !important;
+    }
+
+    /* Component Overrides - Dark Cosmic Theme */
+    .card {
+        background-color: var(--card-bg) !important;
+        color: var(--app-text) !important;
+        border-color: var(--column-border) !important;
+    }
+
+    .modal-content {
+        background-color: var(--modal-content-bg) !important;
+        color: var(--app-text) !important;
+        border-color: var(--column-border) !important;
+    }
+
+    .btn-close {
+        filter: invert(1) grayscale(100%) brightness(200%);
+    }
+
+    // Ensure close button is black on warning backgrounds even in dark mode
+    .bg-warning .btn-close,
+    .bg-warning-subtle .btn-close {
+        filter: none !important;
+        opacity: 0.75;
+
+        &:hover {
+            opacity: 1;
+        }
+    }
+
+    .form-control,
+    .form-select {
+        background-color: var(--input-bg) !important;
+        border-color: var(--input-border) !important;
+        color: var(--app-text) !important;
+    }
+
+    .input-group-text {
+        background-color: var(--input-group-bg) !important;
+        border-color: var(--input-border) !important;
+        color: var(--text-muted) !important;
+    }
+
+    /* Specific overrides for badges/elements */
+    .badge.bg-light.text-dark {
+        background-color: #334155 !important;
+        /* Slate 700 */
+        color: #f8fafc !important;
+        border-color: #475569 !important;
+    }
+
+    /* Subtle Backgrounds for Dark Mode - Adjusted for Blue Theme */
+    .bg-danger-subtle {
+        background-color: rgba(220, 53, 69, 0.15) !important;
+        color: #fca5a5 !important;
+        /* Light Red */
+    }
+
+    .bg-warning-subtle {
+        background-color: rgba(255, 193, 7, 0.15) !important;
+        color: #fde047 !important;
+        /* Light Yellow */
+    }
+
+    .bg-success-subtle {
+        background-color: rgba(25, 135, 84, 0.15) !important;
+        color: #86efac !important;
+        /* Light Green */
+    }
+
+    .bg-primary-subtle {
+        background-color: rgba(13, 110, 253, 0.15) !important;
+        color: #93c5fd !important;
+        /* Light Blue */
+    }
+}
+
+// --- Global Styles ---
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--app-bg);
+    color: var(--app-text);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+[dir="rtl"] {
+    font-family: 'Tajawal', 'Inter', sans-serif; // Arabic friendly font
+    text-align: right;
+}
+
+// RTL Overrides for Input Groups (Fixing Booking Form)
+[dir="rtl"] {
+    .text-start {
+        text-align: right !important;
+    }
+
+    // Flip utilities
+    .me-1 {
+        margin-right: 0 !important;
+        margin-left: 0.25rem !important;
+    }
+
+    .me-2 {
+        margin-right: 0 !important;
+        margin-left: 0.5rem !important;
+    }
+
+    .ms-1 {
+        margin-left: 0 !important;
+        margin-right: 0.25rem !important;
+    }
+
+    .pe-4 {
+        padding-right: 0 !important;
+        padding-left: 1.5rem !important;
+    }
+
+    .input-group {
+        .input-group-text {
+            border-radius: 0 0.375rem 0.375rem 0 !important;
+            border-left: 0 !important;
+            border-right: 1px solid var(--input-border) !important;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 0.375rem 0 0 0.375rem !important;
+            border-right: 0 !important;
+            border-left: 1px solid var(--input-border) !important;
+        }
+    }
+
+    // Fix Modal Header Close Button in RTL
+    .modal-header .btn-close {
+        margin-left: -0.5rem !important;
+        margin-right: auto !important;
+    }
+}
+
+.app-header {
+    background: var(--nav-bg) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+    .navbar-brand {
+        font-size: 1.5rem;
+        letter-spacing: -0.5px;
+    }
+}
+
+.btn-header-action {
+    background-color: #ffffff !important;
+    color: #0d6efd !important; // Bootstrap primary blue
+    border: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    min-width: 180px;
+    /* Fixed width for consistency */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+        color: #0a58ca !important; // Darker blue
+    }
+
+    [data-theme="dark"] & {
+        background-color: #f8fafc !important; // Slate 50
+        color: #0f172a !important; // Slate 900
+
+        &:hover {
+            background-color: #e2e8f0 !important; // Slate 200
+        }
+    }
+}
+
+.btn-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 600;
+    color: inherit;
+}
+
+// Cards
+.card {
+    border: none;
+    border-radius: 0.75rem;
+    box-shadow: var(--card-shadow);
+    background-color: var(--card-bg);
+    color: var(--app-text);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s;
+}
+
+// Status Column Styling
+.status-column-container {
+    background-color: var(--column-bg);
+    border-radius: 1rem;
+    padding: 1rem;
+    height: 100%;
+    border: 1px solid var(--column-border);
+    transition: background-color 0.3s;
+
+    .column-header {
+        border-bottom: 2px solid rgba(0, 0, 0, 0.1); // Keep opacity based for dark mode compat
+
+        [data-theme="dark"] & {
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        font-size: 1.1rem;
+        color: var(--column-header);
+
+        i {
+            opacity: 0.7;
+        }
+    }
+
+    &.status-upcoming {
+        border-top: 4px solid #0d6efd;
+    }
+
+    &.status-waiting {
+        border-top: 4px solid #ffc107;
+    }
+
+    &.status-treating {
+        border-top: 4px solid #198754;
+    }
+}
+
+
+// Patient Card Styling
+.patient-card {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    cursor: pointer;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15);
+    }
+
+    // Status Indicator RTL Fix
+    .status-indicator {
+        [dir="rtl"] & {
+            left: auto !important;
+            right: 0 !important;
+            border-top-left-radius: 0 !important;
+            border-bottom-left-radius: 0 !important;
+            border-top-right-radius: 0.75rem !important;
+            border-bottom-right-radius: 0.75rem !important;
+        }
+    }
+
+    .card-body {
+        padding: 1rem;
+    }
+
+    /* Ensure edit button doesn't overlap text in RTL if spacing is tight */
+    .btn-link.position-absolute {
+        [dir="rtl"] & {
+            right: auto !important;
+            left: 0 !important;
+        }
+    }
+
+    .patient-meta {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+    }
+
+    .text-secondary,
+    .text-muted {
+        color: var(--text-muted) !important;
+    }
+}
+
+// Action Buttons
+.patient-actions {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--column-border);
+
+    // Default/General styling
+    .btn-action {
+        border-radius: 1.5rem;
+        transition: all 0.2s;
+
+        &:hover {
+            filter: brightness(0.95);
+        }
+    }
+}
+
+// Booking Modal Styling
+.modal-content {
+    background-color: var(--modal-content-bg);
+    color: var(--app-text);
+    border-radius: 1rem;
+    border: none;
+    overflow: hidden;
+
+    .modal-header {
+        // background: var(--nav-bg); // REMOVED: Caused conflict with bg-warning (gradient covered solid color)
+        color: white;
+        padding: 1.5rem;
+
+        .modal-title {
+            font-weight: 700;
+        }
+
+        .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+    }
+
+    // Utility for Gradient Header
+    .bg-gradient-primary-header {
+        background: var(--nav-bg) !important;
+        color: white !important;
+    }
+
+    .form-label {
+        font-weight: 500;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+    }
+
+    .input-group-text {
+        background-color: var(--input-group-bg);
+        border: 1px solid var(--input-border); // Add explicit border for dark mode visibility
+        border-right: none;
+        color: var(--text-muted);
+    }
+
+    .form-control,
+    .form-select {
+        background-color: var(--input-bg);
+        color: var(--app-text);
+        border: 1px solid var(--input-border);
+        border-left: none;
+
+        &:focus {
+            box-shadow: none;
+            border-color: #0d6efd;
+            background-color: var(--input-bg); // Prevent white flash
+            color: var(--app-text);
+        }
+
+        &::placeholder {
+            color: var(--text-muted);
+            opacity: 0.7;
+        }
+    }
+
+    .modal-footer {
+        background-color: var(--input-group-bg);
+        border-top: 1px solid var(--input-border);
+    }
+}
+
+// Navbar overwrite for dark mode if needed
+[data-theme="dark"] .navbar {
+    // Keep it blue or make it dark gray? Gradient looks good in dark too.
+    // If we want dark navbar in dark mode:
+    // background: #1e1e1e !important;
+}
+
+// List Transitions
+.list-move,
+.list-enter-active,
+.list-leave-active {
+    transition: all 0.4s ease;
+}
+
+.list-enter-from,
+.list-leave-to {
+    opacity: 0;
+    transform: translateX(20px);
+}
+
+.list-leave-active {
+    position: absolute;
+}
+
+.animate__animated {
+    animation-duration: 0.5s;
+}
